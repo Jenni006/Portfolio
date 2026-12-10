@@ -5,7 +5,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Work from './components/Work';
 import Experience from './components/Experience';
-import ThemePicker from './components/ThemePicker';
+
 import { ThemeId, THEMES } from './themes';
 import Backdrop from './components/Backdrop';
 import Achievements from './components/Achievements';
@@ -132,7 +132,6 @@ export default function App() {
       {/* invisible: Badge.tsx checks it to know it should wait for the drop */}
       <div id="loader" aria-hidden="true" style={{ position: 'fixed', zIndex: -1, background: 'none', maskImage: 'none', WebkitMaskImage: 'none', animation: 'none', pointerEvents: 'none' }} />
       <Backdrop />
-      {import.meta.env.DEV && <header className="nav top"><ThemePicker theme={theme} onPick={setTheme} /></header>}
       <main id="page">{SECTIONS.map((S, i) => <S key={i} />)}</main>
     </>
   );
