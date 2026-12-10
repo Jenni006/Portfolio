@@ -1,0 +1,152 @@
+/* Final project-card and experience overrides; intentionally loaded last. Extracted from the original styles.css; keep import order. */
+
+/* ===== Project cards: gradients + diagrams. Keep at the END of styles.css ===== */
+.v0 .sq-in{background:linear-gradient(145deg,color-mix(in srgb,var(--g1) 24%,#fff),color-mix(in srgb,var(--g2) 22%,#fff));color:var(--ink)}
+.v1 .sq-in{background:linear-gradient(145deg,color-mix(in srgb,var(--g2) 36%,#fff),color-mix(in srgb,var(--g3) 30%,#fff));color:var(--ink)}
+.v2 .sq-in{background:linear-gradient(145deg,var(--ink) 45%,color-mix(in srgb,var(--g3) 55%,var(--ink)));color:#fff}
+.v3 .sq-in{background:linear-gradient(145deg,color-mix(in srgb,var(--g3) 20%,#fff),color-mix(in srgb,var(--g1) 18%,#fff));color:var(--ink)}
+.v4 .sq-in{background:linear-gradient(145deg,#fff 45%,color-mix(in srgb,var(--g2) 24%,#fff));color:var(--ink);border:1px solid color-mix(in srgb,var(--g2) 45%,#fff)}
+
+.pj-art{flex:1 1 0;min-height:0;width:100%;overflow:hidden;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pj-art .node-dot{fill:#fff;stroke:var(--g3);stroke-width:2.5}
+.pj-art .fault{fill:var(--g1);stroke:none}
+.pj-art .pulse{stroke:var(--g1);stroke-width:5;stroke-dasharray:7 100;stroke-dashoffset:-45}
+.pj-art .trace{stroke:var(--g2);stroke-width:3.5}
+.pj-art .scan{fill:var(--g2);opacity:.28;stroke:none}
+.pj-art .forecast{stroke-dasharray:5 7}
+.pj-art .axis{opacity:.35}
+.pj-art .rain{stroke:var(--g3);stroke-width:3;stroke-dasharray:7 8}
+.pj-art .coin{stroke:var(--g1);stroke-width:2.5}
+.pj-art .lift{stroke:var(--g2);stroke-width:2.5}
+.pj-art .wave{stroke:var(--g3);stroke-width:2.5}
+
+/* only the front card moves */
+@media (prefers-reduced-motion:no-preference){
+  .sq.on .pj-art .pulse{animation:pjPulse 2.8s linear infinite}
+  .sq.on .pj-art .fault{animation:pjBlink 1.4s ease-in-out infinite}
+  .sq.on .pj-art .scan{animation:pjScan 3s ease-in-out infinite alternate}
+  .sq.on .pj-art .trace{stroke-dasharray:1;animation:pjDraw 3.2s ease-in-out infinite}
+  .sq.on .pj-art .rain{animation:pjRain .8s linear infinite}
+  .sq.on .pj-art .coin{animation:pjCoin 2.6s ease-in-out infinite}
+  .sq.on .pj-art .lift{animation:pjLift 3.5s ease-in-out infinite alternate}
+  .sq.on .pj-art .wave{stroke-dasharray:60 8;animation:pjRain 2s linear infinite reverse}
+}
+@keyframes pjPulse{from{stroke-dashoffset:7}to{stroke-dashoffset:-100}}
+@keyframes pjBlink{50%{opacity:.25}}
+@keyframes pjScan{to{transform:translateY(66px)}}
+@keyframes pjDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes pjRain{to{stroke-dashoffset:-60}}
+@keyframes pjCoin{0%{transform:translateY(-30px);opacity:0}35%,80%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes pjLift{to{transform:translateY(-44px)}}
+
+
+/* ===== Project cards: 3-step flow. Keep at the VERY END of styles.css ===== */
+.sq .pj-desc{display:none} /* the flow explains it; delete this line to bring the paragraph back */
+.pj-title{font-size:clamp(22px,calc(var(--w) * .075),60px)}
+.pj-flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto 0 0;padding:0;list-style:none;text-align:center;font-size:clamp(10px,calc(var(--w) * .027),15px);font-weight:500;line-height:1.3}
+.pj-flow::before,.pj-flow::after{content:"";position:absolute;top:calc(var(--n) / 2);--n:clamp(34px,calc(var(--w) * .11),64px)}
+.pj-flow::before{left:16.6%;right:16.6%;border-top:2px dashed color-mix(in srgb,currentColor 40%,transparent)}
+.pj-flow::after{left:16.6%;width:10px;height:10px;margin:-4px 0 0 -5px;border-radius:50%;background:var(--g1);opacity:0}
+.pj-flow li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px}
+.pj-flow span{--n:clamp(34px,calc(var(--w) * .11),64px);position:relative;z-index:1;display:grid;place-items:center;width:var(--n);height:var(--n);border-radius:50%;background:#fff;color:var(--ink);border:2px solid color-mix(in srgb,var(--g2) 55%,#fff)}
+.pj-flow svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sq .pj-tags{margin:auto 0 0}
+ 
+@media (prefers-reduced-motion:no-preference){
+  .sq.on .pj-flow::after{animation:flowDot 3.6s ease-in-out infinite}
+  .sq.on .pj-flow span{animation:flowStep 3.6s ease-in-out infinite}
+  .sq.on .pj-flow li:nth-child(2) span{animation-delay:1.2s}
+  .sq.on .pj-flow li:nth-child(3) span{animation-delay:2.4s}
+}
+@keyframes flowDot{0%{left:16.6%;opacity:1}33%{left:50%}66%{left:83.4%;opacity:1}80%,100%{left:83.4%;opacity:0}}
+@keyframes flowStep{0%,35%,100%{scale:1;box-shadow:none}12%{scale:1.14;box-shadow:0 0 0 6px color-mix(in srgb,var(--g2) 28%,transparent)}}
+ 
+/* ===== Cards: taller, description back, corner arrow, centred tags ===== */
+.stage3d{--w:min(54vw,66svh,940px)}
+.stage3d .sq{aspect-ratio:1.15;margin-top:calc(var(--w) / -2.3)}
+.sq .sq-in{gap:calc(var(--w) * .018);padding:clamp(16px,calc(var(--w) * .052),40px)}
+.pj-cat{padding-right:32px}
+.sq .pj-desc{display:block;max-width:none;font-size:clamp(11px,calc(var(--w) * .029),18px);line-height:1.4}
+.pj-arrow{position:absolute;top:clamp(12px,calc(var(--w) * .04),30px);right:clamp(14px,calc(var(--w) * .045),34px);font-size:clamp(18px,calc(var(--w) * .045),28px);line-height:1;transition:translate .3s}
+.sq:hover .pj-arrow{translate:3px -3px}
+.sq .pj-tags{justify-content:center;margin:auto 0 0}
+
+@media (max-width:760px){
+  .stage3d{--w:min(78vw,50svh)}
+  .stage3d .sq{aspect-ratio:.82;margin-top:calc(var(--w) / -1.64)}
+}
+/* very narrow phones: the flow already explains the project */
+@media (max-width:360px){
+  .sq .pj-desc{display:none}
+}
+/* ===== Swap colours: SegmentPulse (v0) and AutoCFO (v2) ===== */
+.v0 .sq-in{background:linear-gradient(145deg,var(--ink) 45%,color-mix(in srgb,var(--g3) 55%,var(--ink)));color:#fff}
+.v2 .sq-in{background:linear-gradient(145deg,color-mix(in srgb,var(--g1) 24%,#fff),color-mix(in srgb,var(--g2) 22%,#fff));color:var(--ink)}
+
+
+/* ===== Experience: smaller cards and text ===== */
+
+.exp .role,
+.exp .role.now {
+  min-height: 0;
+  margin-bottom: clamp(32px, 6vh, 60px);
+}
+
+.exp .role:last-of-type {
+  margin-bottom: 0;
+}
+
+.exp .rcard {
+  max-width: min(560px, 100%);
+  padding: clamp(14px, 1.5vw, 20px);
+  border-radius: 18px;
+}
+
+.exp .rc-top {
+  margin-bottom: 8px;
+  font-size: 12px;
+  gap: 8px 12px;
+}
+
+.exp .co,
+.exp .now .co {
+  font-size: clamp(26px, 2.8vw, 40px);
+}
+
+.exp .line {
+  max-width: 52ch;
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.45;
+}
+
+.exp .tags {
+  margin-top: 12px;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 1;
+}
+
+/* Subtle multicolour technology tag borders */
+.exp .tags li {
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(
+      110deg,
+      #ed91ad,
+      #b77be9,
+      #5575ed
+    ) border-box;
+
+  color: var(--ink);
+}
+
+.exp .tags li + li::before {
+  content: none;
+}
+
+

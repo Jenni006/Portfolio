@@ -1,0 +1,340 @@
+/* Physical ID badge and lanyard. Extracted from the original styles.css; keep import order. */
+
+/* ========================================
+   PHYSICAL ID BADGE + WOVEN LANYARD
+======================================== */
+
+.rope-box {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Woven fabric strap */
+
+.lanyard-base {
+  fill: none;
+  stroke: url(#lany);
+  stroke-width: 23;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.lanyard-stitch {
+  fill: none;
+  stroke: rgba(255,255,255,.35);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  stroke-linecap: round;
+}
+
+/* ========================================
+   BADGE BODY
+======================================== */
+
+.card {
+  position: absolute;
+  left: -112px;
+  top: 0;
+  width: 224px;
+  height: 340px;
+  padding: 0;
+  box-sizing: border-box;
+
+  transform-origin: 112px 0;
+
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+
+  background: transparent;
+  border-radius: 13px;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* ========================================
+   METAL HOOK ASSEMBLY
+======================================== */
+
+.badge-hook {
+  position: absolute;
+  width: 48px;
+  height: 43px;
+  top: -37px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.hook-ring {
+  position: absolute;
+  width: 38px;
+  height: 22px;
+  left: 5px;
+  top: 0;
+  border: 4px solid #252725;
+  border-radius: 7px 7px 12px 12px;
+
+  background: linear-gradient(
+    135deg,
+    #D9DAD4,
+    #777B76 40%,
+    #E2E3DC 70%,
+    #73766F
+  );
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.7),
+    0 2px 3px rgba(0,0,0,.3);
+}
+
+.hook-neck {
+  position: absolute;
+  width: 9px;
+  height: 15px;
+  left: 19px;
+  top: 18px;
+  background: linear-gradient(
+    90deg,
+    #696D67,
+    #D8D9D1,
+    #777B75
+  );
+  border-radius: 2px;
+}
+
+.hook-swivel {
+  position: absolute;
+  left: 16px;
+  top: 28px;
+  width: 16px;
+  height: 13px;
+  border: 3px solid #858980;
+  border-top: 2px solid #D7D9D1;
+  border-radius: 3px 3px 7px 7px;
+  background: linear-gradient(
+    90deg,
+    #777A73,
+    #E0E1D9,
+    #777A73
+  );
+}
+
+.hook-swivel div {
+  position: absolute;
+  left: 4px;
+  top: -3px;
+  width: 3px;
+  height: 7px;
+  background: #454943;
+}
+
+/* ========================================
+   TRANSPARENT PVC HOLDER
+======================================== */
+
+.badge-holder {
+  position: absolute;
+  inset: 0;
+
+  padding: 9px;
+  box-sizing: border-box;
+
+  border-radius: 13px;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,.48),
+    rgba(255,255,255,.12) 35%,
+    rgba(255,255,255,.32) 70%,
+    rgba(255,255,255,.15)
+  );
+
+  border: 1px solid rgba(255,255,255,.82);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(90,100,88,.16),
+    inset 0 0 9px rgba(255,255,255,.7),
+    0 0 0 2px rgba(30,35,30,.12),
+    0 24px 30px -10px color-mix(in srgb, var(--g2) 24%, rgba(20,10,40,.25));
+
+  overflow: hidden;
+}
+
+/* Transparent reflection */
+
+.holder-gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255,255,255,.2) 22%,
+    transparent 38%,
+    transparent 75%,
+    rgba(255,255,255,.13) 100%
+  );
+}
+
+/* ========================================
+   PRINTED ID CARD
+======================================== */
+
+.badge-print {
+  position: relative;
+  height: 100%;
+  padding: 15px 13px 12px;
+  box-sizing: border-box;
+
+  border-radius: 7px;
+  overflow: hidden;
+
+  background: color-mix(in srgb, var(--soft) 30%, #FFFEFC);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow:
+    0 2px 5px rgba(0,0,0,.14),
+    inset 0 0 0 1px rgba(30,30,20,.08);
+}
+
+/* Top identification */
+
+.print-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* Monogram panel */
+
+.print-monogram {
+  position: relative;
+  height: 112px;
+  min-height: 112px;
+  margin-top: 12px;
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--g1) 26%, #fff),
+    color-mix(in srgb, var(--g2) 32%, #fff) 55%,
+    color-mix(in srgb, var(--g3) 26%, #fff)
+  );
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.print-j,
+.print-s {
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: 105px;
+  line-height: 1;
+}
+
+.print-j {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--g2);
+  transform: translate(-15px, -3px);
+}
+
+.print-s {
+  color: var(--ink);
+  transform: translate(15px, 4px);
+}
+
+.print-index {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+
+  font: 8px Arial, sans-serif;
+  letter-spacing: 1px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* Name and designation */
+
+.print-identity {
+  padding-top: 13px;
+}
+
+.print-label {
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.print-identity h2 {
+  margin: 7px 0 7px;
+
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: .95;
+  font-weight: 400;
+  letter-spacing: -1.2px;
+}
+
+.print-identity p {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.print-monogram{height:88px;min-height:88px;margin-top:10px}
+.print-footer{margin-top:auto;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);display:flex;flex-direction:column;gap:6px}
+.pf-mail{font:500 10.5px Arial,sans-serif;letter-spacing:.2px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+.pf-mail:hover{text-decoration:underline}
+.pf-icons{display:flex;gap:12px}
+.pf-icons a{width:20px;height:20px;color:var(--ink);cursor:pointer;transition:color .3s,translate .3s}
+.pf-icons a:hover{color:var(--g2);translate:0 -2px}
+.pf-icons svg{width:100%;height:100%;fill:currentColor}
+.pf-mail{display:flex;align-items:center;gap:6px;font:500 10.5px Arial,sans-serif;letter-spacing:.2px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+.pf-mail svg{flex:none;width:14px;height:14px;fill:currentColor}
+.pf-mail:hover span{text-decoration:underline}
+.pf-icons{display:flex;justify-content:center;gap:14px}
+
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    cursor: default;
+  }
+}
+

@@ -1,0 +1,191 @@
+/* Theme tokens, reset, shared layout, typography and navigation. Extracted from the original styles.css; keep import order. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,300&family=Sacramento&display=swap');
+
+:root {
+  --bg: #F7F2EF;
+  --ink: #17120F;
+  --acc: #F2A9C0;
+  --soft: #FADCE6;
+  --on-acc: #17120F;
+
+  color-scheme: light;
+}
+
+[data-theme="blue"] {
+  --bg: #F5F5F1;
+  --ink: #0B0D1C;
+  --acc: #2B4BFF;
+  --soft: #CBD3FF;
+  --on-acc: #FFFFFF;
+}
+
+[data-theme="tangerine"] {
+  --bg: #FBF3E6;
+  --ink: #1D130B;
+  --acc: #FF5B2E;
+  --soft: #FFD3C1;
+}
+
+[data-theme="sage"] {
+  --bg: #F1F3EC;
+  --ink: #101611;
+  --acc: #8FAE8B;
+  --soft: #D6E3D2;
+}
+
+[data-theme="butter"] {
+  --bg: #FCF8E4;
+  --ink: #16140A;
+  --acc: #F2D24B;
+  --soft: #FAEDA6;
+}
+
+/* ========================================
+   Global reset
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+html.loading {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Main stage and slides
+======================================== */
+
+
+.slide {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+#page {
+  position: relative;
+  z-index: 1;
+}
+
+.slide:not(.exp) {
+  height: 100svh;
+  min-height: 600px;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+/* ========================================
+   Typography and shared elements
+======================================== */
+
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.ln > span {
+  display: block;
+}
+
+.serif {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+/* ========================================
+   Navigation
+======================================== */
+
+.nav {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 clamp(20px, 4vw, 56px);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.nav.top {
+  justify-content: flex-end;
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+.top {
+  top: calc(22px + env(safe-area-inset-top, 0px));
+}
+
+
+/* Theme controls */
+
+.themes {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.themes span {
+  margin-right: 6px;
+  opacity: 0.6;
+}
+
+.dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.dot:hover {
+  transform: scale(1.25);
+}
+
+.dot[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}

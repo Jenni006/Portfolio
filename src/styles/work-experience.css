@@ -1,0 +1,127 @@
+/* Selected work, experience timeline and shared backdrop. Extracted from the original styles.css; keep import order. */
+
+/* ========================================
+   Selected Work
+======================================== */
+
+/* Section heading */
+.work-title{position:absolute;left:clamp(20px,4vw,56px);top:calc(7svh + env(safe-area-inset-top,0px));margin:0;font-size:clamp(40px,6vw,96px);line-height:1}
+
+/* The fan */
+.stage3d{--w:min(54vw,70svh,940px);position:absolute;left:0;right:0;top:30svh;bottom:calc(3svh + env(safe-area-inset-bottom,0px));perspective:1600px;touch-action:pan-y;user-select:none;cursor:grab}
+.stage3d:active{cursor:grabbing}
+.sq{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:1.35;margin:calc(var(--w) / -2.7) 0 0 calc(var(--w) / -2);color:inherit;text-decoration:none;will-change:transform;cursor:pointer}
+.sq-in{position:relative;width:100%;height:100%;border-radius:16px;padding:clamp(16px,calc(var(--w) * .055),40px);display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--w) * .025);box-shadow:0 24px 44px -26px rgba(0,0,0,.4)}
+.sq.on .sq-in{box-shadow:0 40px 60px -28px rgba(0,0,0,.5)}
+.sq-in::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--back-shade,0);pointer-events:none;transition:opacity .5s ease}
+
+/* Card content */
+.pj-cat{margin:0;font-size:clamp(10px,calc(var(--w) * .023),14px);font-weight:500;letter-spacing:.04em;opacity:.7}
+.pj-title{margin:0;font-size:clamp(24px,calc(var(--w) * .085),64px);line-height:1}
+.pj-desc{margin:0;max-width:46ch;font-size:clamp(12px,calc(var(--w) * .031),19px);line-height:1.45;opacity:.85}
+.pj-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:0;list-style:none}
+.pj-tags li{padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:clamp(10px,calc(var(--w) * .023),14px)}
+.pj-view{align-self:flex-start;font-size:clamp(13px,calc(var(--w) * .03),18px);font-weight:500;border-bottom:1.5px solid currentColor}
+
+/* Phones: bigger, taller cards, sitting a little higher */
+@media (max-width:760px){
+  .stage3d{--w:min(78vw,50svh);top:24svh}
+  .stage3d .sq{aspect-ratio:.95;margin-top:calc(var(--w) / -1.9)}
+  .sq-in{padding:16px}
+}
+
+/* Card colours */
+.v0 .sq-in{background:var(--soft);color:var(--ink)}
+.v1 .sq-in{background:var(--acc);color:var(--on-acc)}
+.v2 .sq-in{background:var(--ink);color:var(--bg)}
+.v3 .sq-in{background:color-mix(in srgb,var(--acc) 40%,var(--bg));color:var(--ink)}
+.v4 .sq-in{background:var(--bg);color:var(--ink);border:1.5px solid var(--ink)}
+
+/* Experience: the thread */
+.exp .inner{height:auto;padding:0}
+.exp-in{--tcol:clamp(72px,10vw,150px);position:relative;padding:calc(6vh + env(safe-area-inset-top,0px)) clamp(20px,4vw,56px) 0}
+.exp-gap{height:clamp(40px,10vh,100px)}
+.exp-end{height:max(12vh,160px)}
+.role{position:relative;z-index:1;padding-left:var(--tcol);min-height:46vh}
+.role.now{min-height:60vh}
+.role:last-of-type{min-height:0}
+.exp-head{margin:0;font-size:clamp(40px,6vw,96px);line-height:1}
+ 
+/* the thread: ribbon + stitch + needle */
+.thread{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.t-ghost,.t-main,.t-stitch,.t-tail{fill:none;stroke-linecap:round}
+.t-ghost{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:1}
+.t-main{stroke:url(#t-line) var(--g2);stroke-width:7}
+.t-stitch{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 9}
+.t-tail{stroke:var(--g3);stroke-width:5;stroke-dasharray:.1 12;opacity:0}
+.t-head{fill:var(--ink);stroke:var(--g3);stroke-width:3;opacity:0}
+.t-ring{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:needle 1.8s ease-out infinite}
+@keyframes needle{from{transform:scale(.5)}to{transform:scale(1.7)}}
+ 
+/* roles + sewn-on buttons */
+.role{position:relative;z-index:1;padding-left:var(--tcol);min-height:52vh}
+.role.now{min-height:72vh}
+.node{position:absolute;z-index:2;left:calc(var(--tcol) / 2 - 36px);top:0;width:72px;height:72px;color:var(--ink)}
+.ic{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .d{stroke-dasharray:1;stroke-dashoffset:0}
+.ic .btn-fill{fill:var(--acc);stroke:none}
+.mk{color:var(--on-acc)}
+.mk .solid{fill:currentColor;stroke:none}
+.now .node::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--ink);animation:ping 2s ease-out infinite;pointer-events:none}
+@keyframes ping{from{transform:scale(.8);opacity:.8}to{transform:scale(1.35);opacity:0}}
+ 
+/* role text */
+.role-body{position:relative;z-index:1}
+.role-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:72px;margin:0;font-size:14px}
+.dim{opacity:.6}
+.now-tag{display:inline-flex;align-items:center;gap:8px}
+.now-tag i{width:9px;height:9px;border-radius:50%;background:var(--acc);border:1.5px solid var(--ink);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.co{--f:1;margin:0;font-size:clamp(44px,6.4vw,104px);line-height:.95;letter-spacing:-.03em;font-weight:300;color:color-mix(in srgb,var(--ink) calc(var(--f) * 100%),transparent);-webkit-text-stroke:1px var(--ink)}
+.now .co{font-size:clamp(52px,7.8vw,128px)}
+.mask{display:block;overflow:hidden;padding-bottom:.14em}.mask>span{display:block}
+.line{margin:clamp(12px,2.2vh,24px) 0 14px;max-width:34ch;font-size:clamp(16px,1.6vw,24px);line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:14px;opacity:.7}
+.tags li+li::before{content:"/";margin-right:14px;opacity:.5}
+ 
+/* background patterns */
+.pat{position:absolute;z-index:0;right:-8vmin;top:4%;width:min(68vmin,680px);aspect-ratio:1;color:var(--ink);opacity:.2;pointer-events:none}
+.pat svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1}
+.pat .wedge{fill:var(--acc);stroke:none}.pat .blip{fill:currentColor;stroke:none}
+ 
+@media (max-width:760px){
+  .exp-in{--tcol:60px}
+  .node{width:56px;height:56px;left:2px}
+  .pat{opacity:.12}
+}
+@media (prefers-reduced-motion:reduce){.now-tag i,.t-ring,.now .node::after{animation:none}}
+.did{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:clamp(15px,1.4vw,20px)}
+.hl{--w:100%;padding:2px 4px;background:linear-gradient(var(--acc),var(--acc)) 0 100% / var(--w) 3px no-repeat,linear-gradient(var(--soft),var(--soft)) 0 100% / var(--w) 100% no-repeat}
+ 
+/* shared live backdrop */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bd{position:absolute;will-change:transform}
+.bd i{display:block;width:100%;height:100%;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
+.bd.soft{left:60vw;top:14vh;width:58vmin;height:58vmin}.bd.soft i{background:radial-gradient(circle,var(--soft) 0%,transparent 70%);opacity:.9}
+.bd.acc{left:6vw;top:66vh;width:15vmin;height:15vmin}.bd.acc i{background:radial-gradient(circle,var(--acc) 0%,transparent 70%);opacity:.6;animation-duration:11s;animation-delay:-4s}
+.bd.s2{left:80vw;top:80vh;width:30vmin;height:30vmin}.bd.s2 i{background:radial-gradient(circle,var(--soft) 0%,transparent 70%);opacity:.8;animation-duration:20s;animation-delay:-8s}
+.bd.ring{left:22vw;top:32vh;width:46vmin;height:46vmin}
+.bd.ring svg{width:100%;height:100%;animation:spin 90s linear infinite}
+.bd.ring circle{fill:none;stroke:var(--ink);stroke-opacity:.2;stroke-width:1;stroke-dasharray:2 10;vector-effect:non-scaling-stroke}
+@keyframes drift{from{transform:translate(-14px,10px) scale(.97)}to{transform:translate(16px,-12px) scale(1.04)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+ 
+/* "builds": a different typeface from "Selected" */
+.alt{font-family:'JetBrains Mono',ui-monospace,monospace;font-style:italic;font-weight:300;letter-spacing:-.07em;font-size:.8em;padding:0 .08em;background:linear-gradient(var(--acc),var(--acc)) 0 90% / 100% .14em no-repeat}
+ 
+/* Experience patterns, now alive (paused by Experience.tsx while off screen) */
+.pat.off,.pat.off *{animation-play-state:paused!important}
+.pat .wedge{transform-box:view-box;transform-origin:50% 50%;animation:spin 7s linear infinite}
+.pat .wave{fill:none;transform-box:fill-box;transform-origin:center;animation:wave 5s ease-out infinite}
+@keyframes wave{from{transform:scale(.25);opacity:.9}to{transform:scale(4.9);opacity:0}}
+.pat .blip{transform-box:fill-box;transform-origin:center;animation:blip 3.2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+.pat.spark .rays{transform-box:view-box;transform-origin:50% 50%;animation:spin 120s linear infinite}
+@media (prefers-reduced-motion:reduce){.bd i,.bd.ring svg,.pat .wedge,.pat .wave,.pat .blip,.pat.spark .rays{animation:none}}
+ 
+

@@ -1,0 +1,99 @@
+/* Content slides, loader, wipe and responsive/accessibility rules. Extracted from the original styles.css; keep import order. */
+
+/* ========================================
+   Content slides
+======================================== */
+
+.mid {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: 14vh;
+  margin: 0;
+}
+
+.mid h2 {
+  margin: 0;
+  font-size: clamp(56px, 12vw, 190px);
+  line-height: 0.9;
+}
+
+.mid p {
+  max-width: 40ch;
+  margin: 18px 0 0;
+  font-size: clamp(14px, 1.3vw, 18px);
+  opacity: 0.75;
+}
+
+/* ========================================
+   Loader and transition wipe
+======================================== */
+
+/* ===== Opening: a stitched thread, then the screen unzips along it =====
+   In styles.css DELETE the old loader rules (#loader, #loader b, #loader span)
+   and the @keyframes loaderOut stays. Paste this in their place. */
+@property --r{syntax:'<percentage>';inherits:false;initial-value:-10%}
+
+#loader{
+  --r:-10%;
+  --l1:var(--acc);--l2:var(--acc);--l3:var(--soft);
+  position:fixed;inset:0;z-index:100;pointer-events:none;
+  display:grid;place-items:center;
+  background:var(--ink);
+  -webkit-mask-image:radial-gradient(circle farthest-corner at 50% 50%,transparent var(--r),#000 calc(var(--r) + 9%));
+  mask-image:radial-gradient(circle farthest-corner at 50% 50%,transparent var(--r),#000 calc(var(--r) + 9%));
+  animation:loaderOut .4s 6s forwards;
+}
+[data-theme=aurora] #loader{--l1:var(--g1);--l2:var(--g2);--l3:var(--g3)}
+
+.ld-mark{width:min(46vw,300px);height:auto;overflow:visible;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--l2) 55%,transparent))}
+.ld-mark path{fill:none;stroke:url(#ldg);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.ld-tag{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,56px);text-align:center;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);opacity:0}
+.ld-half{position:absolute;left:0;right:0;height:50.2%;background:var(--soft)}
+.ld-half.top{top:0}
+.ld-half.bot{bottom:0}
+.ld-name{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(22px,4vh,40px);font-size:clamp(26px,3.4vw,46px);line-height:1}
+.ld-sub{position:absolute;left:clamp(20px,4vw,56px);top:clamp(22px,4vh,40px);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.ld-line{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);top:50%;height:0}
+.ld-thread{position:absolute;left:0;right:0;top:-2px;height:4px;border-radius:99px;clip-path:inset(0 100% 0 0);
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 12px,transparent 12px 24px);mask:repeating-linear-gradient(90deg,#000 0 12px,transparent 12px 24px)}
+.ld-needle{position:absolute;box-sizing:border-box;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);border:3px solid var(--g2)}
+
+
+#wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loaderOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ========================================
+   Responsive styles
+======================================== */
+
+@media (max-width: 760px) {
+  .themes span {
+    display: none;
+  }
+}
+
+/* ========================================
+   Accessibility: reduced motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
